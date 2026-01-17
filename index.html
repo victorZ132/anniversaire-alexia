@@ -52,14 +52,15 @@
 
     .choice-btn {
       border: none;
-      padding: 16px 28px;
-      font-size: 1.1rem;
-      font-weight: 600;
+      padding: 18px 36px;
+      font-size: 1.2rem;
+      font-weight: 700;
       border-radius: 999px;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
       color: white;
-      min-width: 120px;
+      min-width: 140px;
+      letter-spacing: 0.05em;
     }
 
     .choice-btn.smart {
@@ -68,8 +69,8 @@
     }
 
     .choice-btn.smart:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 10px 28px rgba(189, 19, 67, 0.7);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 32px rgba(189, 19, 67, 0.8);
     }
 
     .choice-btn.ocean {
@@ -78,14 +79,15 @@
     }
 
     .choice-btn.ocean:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 10px 28px rgba(3, 12, 26, 0.9);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 32px rgba(3, 12, 26, 1);
     }
 
     .hint {
-      margin-top: 16px;
-      font-size: 0.9rem;
+      margin-top: 20px;
+      font-size: 1rem;
       opacity: 0.75;
+      font-weight: 500;
     }
 
     /* ===== BOUTON RETOUR ===== */
@@ -93,17 +95,23 @@
       position: fixed;
       top: 16px;
       left: 16px;
-      padding: 8px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      background: rgba(0, 0, 0, 0.4);
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.5);
       color: #fff;
       cursor: pointer;
       display: none;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       z-index: 20;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 0, 0, 0.7);
+      transform: scale(1.05);
     }
 
     .back-btn.visible {
@@ -117,11 +125,11 @@
       position: absolute;
       text-align: center;
       padding: 24px;
-      max-width: 560px;
+      max-width: 90vw;
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.9);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: scale(0.7);
+      transition: opacity 0.5s ease, transform 0.5s ease;
       z-index: 5;
     }
 
@@ -132,77 +140,43 @@
     }
 
     h1 {
-      font-size: clamp(2.6rem, 8vw, 3.6rem);
-      letter-spacing: 0.12em;
+      font-size: clamp(3.2rem, 12vw, 5.5rem);
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-bottom: 16px;
-      text-shadow: 0 0 20px rgba(0,0,0,0.6);
-      animation: explodeIn 0.9s ease-out forwards;
+      margin-bottom: 0;
+      text-shadow: 0 0 30px rgba(0,0,0,0.7), 0 0 60px rgba(0,0,0,0.5);
+      animation: explodeInHuge 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       opacity: 0;
+      line-height: 1.2;
+      font-weight: 900;
     }
 
-    .name {
-      font-size: clamp(1.8rem, 5.5vw, 2.6rem);
-      margin-bottom: 18px;
-      font-weight: 700;
+    .subtitle {
+      font-size: clamp(2.4rem, 9vw, 4.2rem);
+      margin-bottom: 0;
+      font-weight: 800;
       opacity: 0;
-      animation: fadeInUp 1.1s ease-out 0.3s forwards;
+      animation: slideInBounce 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 25px rgba(0,0,0,0.6);
     }
 
     p {
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 24px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-top: 40px;
+      margin-bottom: 0;
       opacity: 0;
-      animation: fadeIn 1s ease-out 0.6s forwards;
-    }
-
-    footer {
-      opacity: 0;
-      font-size: 0.8rem;
-      margin-top: 8px;
-      animation: fadeIn 1.2s ease-out 1s forwards;
+      animation: fadeInScale 1s ease-out 0.5s forwards;
+      font-weight: 500;
     }
 
     /* Style Smart / Ocean */
     .main-content.smart h1 { color: var(--accent-light); }
-    .main-content.smart .name { color: var(--accent); }
+    .main-content.smart .subtitle { color: var(--accent); }
 
     .main-content.ocean h1 { color: #9fb3ff; }
-    .main-content.ocean .name { color: #c3d4ff; }
-
-    /* ===== COEUR (Smart) ===== */
-    .heart {
-      width: 80px;
-      height: 80px;
-      position: relative;
-      display: inline-block;
-      margin-bottom: 24px;
-      animation: beat 1.2s infinite ease-in-out;
-    }
-
-    .heart::before,
-    .heart::after {
-      content: "";
-      position: absolute;
-      width: 40px;
-      height: 60px;
-      background: var(--accent);
-      border-radius: 40px 40px 0 0;
-      top: 20px;
-    }
-
-    .heart::before {
-      left: 20px;
-      transform: rotate(-45deg);
-      transform-origin: bottom right;
-    }
-
-    .heart::after {
-      right: 20px;
-      transform: rotate(45deg);
-      transform-origin: bottom left;
-    }
+    .main-content.ocean .subtitle { color: #d4e8ff; }
 
     /* ===== FEUX D'ARTIFICE (Smart) ===== */
     #fireworksCanvas {
@@ -224,26 +198,27 @@
     .confetti-sad {
       pointer-events: none;
       z-index: 4;
-      font-size: 48px;
+      font-size: 56px;
     }
 
     .confetti-sad span {
       position: fixed;
       top: -15vh;
-      width: 50px;
-      height: 50px;
+      width: 60px;
+      height: 60px;
       text-align: center;
-      line-height: 50px;
+      line-height: 60px;
       animation: fall 5s linear infinite;
       display: none;
+      filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
     }
 
     .confetti-sad.visible span {
       display: block;
     }
 
-    .confetti-sad span:nth-child(odd)  { color: #9aa4c4; } /* gouttes */
-    .confetti-sad span:nth-child(even) { color: #d4a574; } /* caca */
+    .confetti-sad span:nth-child(odd)  { color: #9aa4c4; }
+    .confetti-sad span:nth-child(even) { color: #d4a574; }
 
     /* positions */
     .confetti-sad span:nth-child(1)  { left: 5%;  animation-delay: 0s; }
@@ -260,28 +235,49 @@
     .confetti-sad span:nth-child(12) { left: 90%; animation-delay: 1s; }
 
     /* ===== ANIMATIONS ===== */
-    @keyframes explodeIn {
-      0%   { transform: scale(0.4) translateY(40px); opacity: 0; }
-      40%  { transform: scale(1.2) translateY(-8px); opacity: 1; }
-      70%  { transform: scale(0.95) translateY(4px); }
-      100% { transform: scale(1) translateY(0); }
+    @keyframes explodeInHuge {
+      0%   { 
+        transform: scale(0.2) translateY(80px) rotateX(90deg); 
+        opacity: 0; 
+        filter: blur(10px);
+      }
+      50%  { 
+        transform: scale(1.25) translateY(-20px) rotateX(0deg);
+        filter: blur(0px);
+      }
+      70%  { 
+        transform: scale(0.95) translateY(8px); 
+      }
+      100% { 
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
     }
 
-    @keyframes fadeInUp {
-      0%   { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @keyframes slideInBounce {
+      0%   { 
+        opacity: 0; 
+        transform: translateX(-100px) scale(0.5);
+      }
+      60%  { 
+        opacity: 1;
+        transform: translateX(20px) scale(1.08);
+      }
+      100% { 
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
     }
 
-    @keyframes fadeIn {
-      0%   { opacity: 0; }
-      100% { opacity: 1; }
-    }
-
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      25%      { transform: scale(1.2); }
-      50%      { transform: scale(0.95); }
-      75%      { transform: scale(1.1); }
+    @keyframes fadeInScale {
+      0%   { 
+        opacity: 0; 
+        transform: scale(0.8);
+      }
+      100% { 
+        opacity: 1; 
+        transform: scale(1);
+      }
     }
 
     @keyframes fall {
@@ -290,8 +286,8 @@
     }
 
     @media (max-width: 480px) {
-      .main-content { padding: 20px; max-width: 100%; }
-      p { font-size: 0.95rem; }
+      .main-content { padding: 16px; }
+      p { font-size: 1rem; }
       .btn-row {
         flex-direction: column;
       }
@@ -317,7 +313,7 @@
   </div>
 
   <!-- Bouton retour -->
-  <button class="back-btn" id="backBtn">← Retour au menu</button>
+  <button class="back-btn" id="backBtn">← Retour</button>
 
   <!-- Écran de départ -->
   <div class="start-screen" id="startScreen">
@@ -331,10 +327,8 @@
   <!-- Contenu principal -->
   <div class="main-content" id="mainContent">
     <h1 id="mainTitle"></h1>
-    <div class="name" id="mainName"></div>
-    <div class="heart" id="heart"></div>
+    <div class="subtitle" id="mainSubtitle"></div>
     <p id="mainText"></p>
-    <footer>Créé juste pour toi. Oui, toi, Alexia.</footer>
   </div>
 
   <script>
@@ -344,9 +338,8 @@
 
     const mainContent     = document.getElementById('mainContent');
     const mainTitle       = document.getElementById('mainTitle');
-    const mainName        = document.getElementById('mainName');
+    const mainSubtitle    = document.getElementById('mainSubtitle');
     const mainText        = document.getElementById('mainText');
-    const heart           = document.getElementById('heart');
 
     const confettiSad     = document.getElementById('confettiSad');
     const backBtn         = document.getElementById('backBtn');
@@ -371,31 +364,32 @@
     let particles       = [];
     let raindrops       = [];
 
-    /* ===== FEUX D'ARTIFICE ===== */
+    /* ===== FEUX D'ARTIFICE AMÉLIORÉS ===== */
     function createFirework(x, y, color) {
-      const count = 40;
+      const count = 50;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count;
-        const speed = 2 + Math.random() * 2.5;
+        const speed = 3 + Math.random() * 4;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
-          color
+          color,
+          size: 2 + Math.random() * 3
         });
       }
     }
 
     function updateFireworks() {
-      fireworksCtx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      fireworksCtx.fillStyle = 'rgba(0, 0, 0, 0.2)';
       fireworksCtx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
 
       particles.forEach((p, index) => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.02;
-        p.alpha -= 0.012;
+        p.vy += 0.08;
+        p.alpha -= 0.015;
 
         if (p.alpha <= 0) {
           particles.splice(index, 1);
@@ -406,42 +400,49 @@
         fireworksCtx.globalAlpha = p.alpha;
         fireworksCtx.fillStyle = p.color;
         fireworksCtx.beginPath();
-        fireworksCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        fireworksCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         fireworksCtx.fill();
+
+        // Glow effect
+        fireworksCtx.strokeStyle = p.color;
+        fireworksCtx.lineWidth = 0.5;
+        fireworksCtx.stroke();
         fireworksCtx.restore();
       });
 
-      if (fireworksActive && particles.length < 60) {
-        const cx = Math.random() * fireworksCanvas.width * 0.6 + fireworksCanvas.width * 0.2;
-        const cy = Math.random() * fireworksCanvas.height * 0.5 + fireworksCanvas.height * 0.15;
-        const colors = ['#ff9ff3', '#feca57', '#BD1343', '#ff6b6b', '#48dbfb'];
+      if (fireworksActive && particles.length < 80) {
+        const cx = Math.random() * fireworksCanvas.width * 0.5 + fireworksCanvas.width * 0.25;
+        const cy = Math.random() * fireworksCanvas.height * 0.5 + fireworksCanvas.height * 0.1;
+        const colors = ['#ff9ff3', '#feca57', '#BD1343', '#ff6b6b', '#48dbfb', '#ffb347'];
         const color = colors[Math.floor(Math.random() * colors.length)];
         createFirework(cx, cy, color);
       }
     }
 
-    /* ===== PLUIE ===== */
+    /* ===== PLUIE AMÉLIORÉE ===== */
     function initRain() {
       raindrops = [];
-      for (let i = 0; i < 100; i++) {
+      for (let i = 0; i < 120; i++) {
         raindrops.push({
           x: Math.random() * rainCanvas.width,
           y: Math.random() * rainCanvas.height,
-          speed: 4 + Math.random() * 3,
-          length: 15 + Math.random() * 10
+          speed: 5 + Math.random() * 4,
+          length: 20 + Math.random() * 15,
+          opacity: 0.3 + Math.random() * 0.4
         });
       }
     }
 
     function updateRain() {
-      rainCtx.fillStyle = 'rgba(10, 20, 60, 0.5)';
+      rainCtx.fillStyle = 'rgba(8, 15, 45, 0.6)';
       rainCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
 
-      rainCtx.strokeStyle = '#4a6fa5';
-      rainCtx.lineWidth = 1.5;
+      rainCtx.strokeStyle = '#5a7fa5';
+      rainCtx.lineWidth = 2;
       rainCtx.lineCap = 'round';
 
       raindrops.forEach(drop => {
+        rainCtx.globalAlpha = drop.opacity;
         rainCtx.beginPath();
         rainCtx.moveTo(drop.x, drop.y);
         rainCtx.lineTo(drop.x, drop.y + drop.length);
@@ -454,6 +455,7 @@
           drop.x = Math.random() * rainCanvas.width;
         }
       });
+      rainCtx.globalAlpha = 1;
     }
 
     /* ===== BOUCLE PRINCIPALE ===== */
@@ -500,10 +502,9 @@
       mainContent.classList.add('smart');
 
       mainTitle.textContent = 'Happy Smart Birthday';
-      mainName.textContent  = 'Alexia 💖';
-      mainText.textContent  = "Que cette journée soit remplie de Smart sourires, et surtout de Smart apéro. ✨";
+      mainSubtitle.textContent = 'Alexia';
+      mainText.textContent  = "Que cette journée soit remplie de Smart sourires et de Smart surprises ! ✨";
 
-      heart.style.display = 'inline-block';
       confettiSad.classList.remove('visible');
       rainActive = false;
       rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
@@ -527,10 +528,9 @@
       mainContent.classList.add('ocean');
 
       mainTitle.textContent = 'Happy Ocean Birthday';
-      mainName.textContent  = 'Alexia 🌧️';
-      mainText.textContent  = "En espérant que cette journée ne sera pas pour toi un gros Ocean Caca. ✨";
+      mainSubtitle.textContent = 'Alexia';
+      mainText.textContent  = "Que cette journée soit remplie de Ocean sourires et de Ocean surprises ! ✨";
 
-      heart.style.display = 'none';
       confettiSad.classList.add('visible');
       initRain();
       rainActive = true;
